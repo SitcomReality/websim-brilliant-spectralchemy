@@ -100,39 +100,43 @@ export class GameEngine {
     if (this.gui) this.gui.refreshDisplay();
   }
 
-  addIngredientToFlask(player, ingredient) {
-    player.flask.contents.push(ingredient);
-    
+  simulateIngredient(flaskState, ingredient) {
     switch(ingredient.type) {
       case 'essence':
         // Update flask HSL and volume
-        const newVolume = player.flask.volume + ingredient.volume;
+        const newVolume = flaskState.volume + ingredient.volume;
         const ratio = ingredient.volume / newVolume;
         
-        player.flask.currentHSL = {
-          h: this.interpolateHue(player.flask.currentHSL.h, ingredient.hsl.h, ratio),
-          s: this.interpolateLinear(player.flask.currentHSL.s, ingredient.hsl.s, ratio),
-          l: this.interpolateLinear(player.flask.currentHSL.l, ingredient.hsl.l, ratio)
+        flaskState.currentHSL = {
+          h: this.interpolateHue(flaskState.currentHSL.h, ingredient.hsl.h, ratio),
+          s: this.interpolateLinear(flaskState.currentHSL.s, ingredient.hsl.s, ratio),
+          l: this.interpolateLinear(flaskState.currentHSL.l, ingredient.hsl.l, ratio)
         };
         
-        player.flask.volume = newVolume;
+        flaskState.volume = newVolume;
         break;
       
       case 'artifact':
-        player.flask.volume += 5; // Artifacts take up 5mL
+        flaskState.volume += 5; // Artifacts take up 5mL
         break;
         
       case 'spectral':
-        player.flask.volume += 10; // Spectral infusions take up 10mL
+        flaskState.volume += 10; // Spectral infusions take up 10mL
         Object.entries(ingredient.modifiers).forEach(([component, mod]) => {
           if (mod.effect === 'multiply') {
-            player.flask.currentHSL[component] *= mod.value;
+            flaskState.currentHSL[component] *= mod.value;
           } else if (mod.effect === 'set') {
-            player.flask.currentHSL[component] = mod.value;
+            flaskState.currentHSL[component] = mod.value;
           }
         });
         break;
     }
+
+    flaskState.contents.push(ingredient);
+  }
+
+  addIngredientToFlask(player, ingredient) {
+    this.simulateIngredient(player.flask, ingredient);
   }
 
   interpolateHue(h1, h2, ratio) {
