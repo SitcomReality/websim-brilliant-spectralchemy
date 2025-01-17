@@ -187,12 +187,21 @@ export class IngredientOfferingGUI {
       const card = e.target.closest('.ingredient-card');
       if (card) {
         const index = parseInt(card.dataset.index);
-        this.gameEngine.selectIngredient(index);
+        const success = this.gameEngine.selectIngredient(index);
+        
+        if (!success) {
+          // Show feedback that the ingredient couldn't be added
+          const feedback = document.createElement('div');
+          feedback.className = 'flask-full-warning';
+          feedback.textContent = 'Flask would overflow!';
+          card.appendChild(feedback);
+          setTimeout(() => feedback.remove(), 2000);
+        }
       }
     });
 
     this.container.querySelector('#shuffle-ingredients')
-      .addEventListener('click', () => {
+      ?.addEventListener('click', () => {
         this.gameEngine.shuffleIngredients();
       });
   }

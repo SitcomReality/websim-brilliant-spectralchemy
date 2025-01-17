@@ -1,14 +1,13 @@
 export class IngredientManager {
   constructor() {
-    // For now, let's generate simple placeholder ingredients
     this.essenceGen = {
       generate: () => ({
         type: 'essence',
-        volume: 2 + Math.floor(Math.random() * 6),
+        volume: Math.floor(2 + Math.random() * 6), 
         hsl: {
-          h: Math.random() * 360,
-          s: 20 + Math.random() * 80,
-          l: 20 + Math.random() * 60
+          h: Math.floor(Math.random() * 360),
+          s: Math.floor(20 + Math.random() * 80), 
+          l: Math.floor(20 + Math.random() * 60)  
         }
       })
     };
@@ -16,7 +15,7 @@ export class IngredientManager {
     this.artifactGen = {
       generate: () => ({
         type: 'artifact',
-        name: 'Placeholder Artifact',
+        name: 'Test Artifact',
         effect: 'none',
         duration: 'instant'
       })

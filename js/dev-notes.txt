@@ -1,24 +1,39 @@
 Developer Notes:
 
-1. Fixed HTML escaping in tooltips and ingredient displays
-2. Added rounding to all displayed numerical values
-3. Ensured target generation keeps saturation and luminance within 0-100 range
-4. Next steps:
-   - Implement proper scoring function with weighted distance calculations
-   - Add proper artifact and spectral infusion effects
-   - Enhance particle system for better visual feedback
-   - Consider adding separate tooltips module to handle all tooltip formatting
+Current Status:
+1. Basic ingredient selection implemented for essences
+2. Volume tracking and flask overflow prevention added
+3. Score calculation basics in place
+4. Fixed HTML escaping in tooltips
+5. Added rounding to all displayed numerical values
+6. Ensured target generation keeps saturation and luminance within 0-100 range
+
+Next Steps:
+1. Implement proper effects for artifacts and spectral infusions
+2. Add visual feedback for ingredient selection (animations/particles)
+3. Enhance score calculation with proper distance metrics
+4. Add proper implementation of shopping phase
+5. Add win condition checks
 
 Questions:
-1. Should we add a visual indicator for target ranges? Currently targets show exact values, but some have ranges/tolerances.
-2. Would it be helpful to show a visual preview of the mixture result before confirming ingredient selection?
+1. Should artifacts have a visual preview like essences do? Currently unclear how to visualize their effects.
+2. For spectral infusions, should we show numeric previews of their modifiers?
+3. Should we add a confirmation step for ingredient selection to prevent misclicks?
 
 Suggestions:
-1. Consider adding a "history review" feature that shows previous phase scores and purchases
-2. Maybe add a "undo last action" button for misclicks?
-3. Could add tooltips to target displays showing exact acceptable ranges
+1. Could add an "undo last action" button for misclicks
+2. Visual feedback for when flask is near capacity
+3. Add animated transitions when replacing ingredients
+4. Consider adding a "history review" feature showing previous phase scores
 
-Known issues to address:
-1. Score calculation needs refinement for better gameplay balance
-2. Need to implement proper win condition checks
-3. Shop phase needs more robust implementation
+Known Issues:
+1. Score calculation needs refinement - currently very basic
+2. Shop phase needs proper implementation
+3. Need proper win condition implementation
+4. Some artifacts and spectral infusions not fully implemented
+
+UI Improvements Needed:
+1. Better visual feedback for turn transitions
+2. Clearer indication of current player
+3. Visual feedback for flask capacity limits
+4. Improved tooltips for complex ingredients
