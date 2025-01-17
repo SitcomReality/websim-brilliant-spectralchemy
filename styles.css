@@ -73,14 +73,93 @@ body {
 
 .ingredient-card {
   background: var(--panel-bg);
-  padding: 10px;
-  border-radius: 4px;
+  padding: 15px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: all 0.2s;
+  position: relative;
 }
 
 .ingredient-card:hover {
   transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+#targets-display {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
+
+.target-container {
+  background: var(--panel-bg);
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.target-color {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  margin: 0 auto 10px;
+}
+
+.target-info {
+  font-size: 14px;
+}
+
+.target-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.target-multiplier {
+  color: var(--highlight-color);
+  font-weight: bold;
+}
+
+.essence-preview {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+}
+
+.spectral-preview {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+  position: relative;
+}
+
+.artifact-preview {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.preview-effect {
+  font-size: 12px;
+  color: #aaa;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--panel-border);
+}
+
+.score-preview {
+  font-weight: bold;
+}
+
+.score-preview.positive {
+  color: #6ab04c;
+}
+
+.score-preview.negative {
+  color: #eb4d4b;
 }
 
 #dev-notes {

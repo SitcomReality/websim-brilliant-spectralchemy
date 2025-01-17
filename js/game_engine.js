@@ -34,6 +34,11 @@ export class GameEngine {
       currentIngredients: [],
       targets: []
     };
+    
+    this.ingredientManager = new IngredientManager();
+    this.scoreCalculator = new ScoreCalculator();
+    this.phaseManager = new PhaseManager(this);
+    this.gui = null;
   }
 
   startNewGame(config) {
@@ -43,8 +48,107 @@ export class GameEngine {
   }
 
   startNewPhase() {
-    // To be implemented
+    const phaseState = this.phaseManager.startNewPhase();
+    this.state.currentIngredients = this.ingredientManager.generateOffering();
+    if (this.gui) this.gui.refreshDisplay();
+    return phaseState;
   }
 
-  // Additional methods to be implemented
+  selectIngredient(index) {
+    const currentPlayer = this.state.players[this.state.currentPlayer];
+    const selectedIngredient = this.state.currentIngredients[index];
+    
+    // Add ingredient to flask
+    this.addIngredientToFlask(currentPlayer, selectedIngredient);
+    
+    // Replace selected ingredient
+    this.state.currentIngredients = this.ingredientManager.replaceIngredient(
+      index, 
+      this.state.currentIngredients
+    );
+    
+    // Calculate new score
+    currentPlayer.phaseScore = this.calculateScore(
+      currentPlayer.flask,
+      this.state.targets,
+      currentPlayer.traits
+    );
+    
+    // Check if phase should end
+    if (this.phaseManager.checkPhaseEnd()) {
+      return;
+    }
+    
+    // Switch to next player
+    this.state.currentPlayer = (this.state.currentPlayer + 1) % 2;
+    
+    // Update display
+    if (this.gui) this.gui.refreshDisplay();
+  }
+
+  shuffleIngredients() {
+    this.state.currentIngredients = this.ingredientManager.generateOffering();
+    this.state.currentPlayer = (this.state.currentPlayer + 1) % 2;
+    if (this.gui) this.gui.refreshDisplay();
+  }
+
+  addIngredientToFlask(player, ingredient) {
+    player.flask.contents.push(ingredient);
+    
+    switch(ingredient.type) {
+      case 'essence':
+        // Update flask HSL and volume
+        const newVolume = player.flask.volume + ingredient.volume;
+        const ratio = ingredient.volume / newVolume;
+        
+        player.flask.currentHSL = {
+          h: this.interpolateHue(player.flask.currentHSL.h, ingredient.hsl.h, ratio),
+          s: this.interpolateLinear(player.flask.currentHSL.s, ingredient.hsl.s, ratio),
+          l: this.interpolateLinear(player.flask.currentHSL.l, ingredient.hsl.l, ratio)
+        };
+        
+        player.flask.volume = newVolume;
+        break;
+      
+      case 'artifact':
+        player.flask.volume += 5; // Artifacts take up 5mL
+        break;
+        
+      case 'spectral':
+        player.flask.volume += 10; // Spectral infusions take up 10mL
+        Object.entries(ingredient.modifiers).forEach(([component, mod]) => {
+          if (mod.effect === 'multiply') {
+            player.flask.currentHSL[component] *= mod.value;
+          } else if (mod.effect === 'set') {
+            player.flask.currentHSL[component] = mod.value;
+          }
+        });
+        break;
+    }
+  }
+
+  interpolateHue(h1, h2, ratio) {
+    const diff = h2 - h1;
+    if (Math.abs(diff) <= 180) {
+      return h1 + diff * ratio;
+    } else {
+      if (diff > 0) {
+        return (h1 + (diff - 360) * ratio + 360) % 360;
+      } else {
+        return (h1 + (diff + 360) * ratio + 360) % 360;
+      }
+    }
+  }
+
+  interpolateLinear(v1, v2, ratio) {
+    return v1 + (v2 - v1) * ratio;
+  }
+
+  calculateScore(flask, targets, traits) {
+    return this.scoreCalculator.calculateScore(flask, targets, traits);
+  }
+
+  setGUI(gui) {
+    this.gui = gui;
+  }
 }
