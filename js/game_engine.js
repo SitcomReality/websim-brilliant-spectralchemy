@@ -1,3 +1,9 @@
+import { ScoreCalculator } from './score_functions.js';
+import { IngredientManager } from './ingredients.js';
+import { PhaseManager } from './phase.js';
+import { TraitManager } from './traits.js';
+import { Shop } from './shop.js';
+
 export class GameEngine {
   constructor() {
     this.state = {
@@ -38,6 +44,8 @@ export class GameEngine {
     this.ingredientManager = new IngredientManager();
     this.scoreCalculator = new ScoreCalculator();
     this.phaseManager = new PhaseManager(this);
+    this.traitManager = new TraitManager(this);
+    this.shop = new Shop(this);
     this.gui = null;
   }
 

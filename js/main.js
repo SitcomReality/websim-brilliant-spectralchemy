@@ -30,22 +30,24 @@ class Game {
 }
 
 // Start the game
-window.game = new Game();
+window.addEventListener('DOMContentLoaded', () => {
+  window.game = new Game();
+});
 
 // Add initial dev note
 const devMessages = document.getElementById('dev-messages');
 devMessages.innerHTML = `
   <p>Initial scaffolding established! Next steps:</p>
   <ul>
-    <li>Implement basic game flow and state management</li>
-    <li>Add visual feedback for ingredient selection</li>
-    <li>Develop scoring system prototype</li>
-    <li>Create basic flask visualization</li>
+    <li>Implementation of basic ingredient generation</li>
+    <li>Integration of scoring system</li>
+    <li>Adding visual feedback for ingredient selection</li>
+    <li>Enhanced flask visualization with particle effects</li>
   </ul>
-  <p>Key design considerations:</p>
+  <p>Current Status:</p>
   <ul>
-    <li>Using modular architecture to support easy expansion</li>
-    <li>Implementing robust state management</li>
-    <li>Focusing on visual feedback for player actions</li>
+    <li>Basic game flow structure implemented</li>
+    <li>Player areas and ingredient offering areas set up</li>
+    <li>Module architecture in place for extensibility</li>
   </ul>
 `;

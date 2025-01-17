@@ -1,3 +1,5 @@
+import { ParticleSystem } from './particles.js';
+
 export class FlaskRenderer {
   constructor(container, dimensions = {width: 150, height: 200}) {
     this.container = container;

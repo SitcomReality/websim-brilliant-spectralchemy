@@ -1,3 +1,5 @@
+import { FlaskRenderer } from './gui_flask.js';
+
 export class IngredientOfferingGUI {
   constructor(container, gameEngine) {
     this.container = container;
