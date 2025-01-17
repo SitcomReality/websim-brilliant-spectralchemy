@@ -104,6 +104,31 @@ export class FlaskRenderer {
     });
   }
 
+  addIngredient(ingredient) {
+    // Create splash effect
+    const centerX = this.dimensions.width / 2;
+    const centerY = this.dimensions.height / 2;
+    
+    // Add particles
+    if (ingredient.type === 'essence') {
+      this.particles.addSplash(
+        centerX,
+        centerY,
+        `hsl(${ingredient.hsl.h}, ${ingredient.hsl.s}%, ${ingredient.hsl.l}%)`
+      );
+    }
+    
+    // Add visual splash effect
+    const splash = document.createElement('div');
+    splash.className = 'flask-splash';
+    splash.style.left = `${centerX}px`;
+    splash.style.top = `${centerY}px`;
+    this.container.appendChild(splash);
+    
+    // Remove splash element after animation
+    setTimeout(() => splash.remove(), 500);
+  }
+
   animate() {
     this.particles.update();
     this.particles.render();

@@ -6,6 +6,7 @@ class Game {
     this.engine = new GameEngine();
     this.gui = new GUI(this.engine);
     this.initialize();
+    this.updateDevNotes();
   }
 
   initialize() {
@@ -27,27 +28,46 @@ class Game {
     
     this.gui.refreshDisplay();
   }
+
+  updateDevNotes() {
+    const devMessages = document.getElementById('dev-messages');
+    devMessages.innerHTML = `
+      <div class="dev-note">
+        <h4>Current Status:</h4>
+        <ul>
+          <li>✓ Basic game flow structure</li>
+          <li>✓ Player areas and ingredient offering areas</li>
+          <li>✓ Basic ingredient selection</li>
+          <li>✓ Flask visualization</li>
+        </ul>
+        
+        <h4>Next Up:</h4>
+        <ul>
+          <li>Enhance particle effects for ingredient additions</li>
+          <li>Implement artifact and spectral infusion effects</li>
+          <li>Add proper win condition check</li>
+          <li>Enhance shop phase implementation</li>
+        </ul>
+
+        <h4>Known Issues:</h4>
+        <ul>
+          <li>Score calculation needs refinement</li>
+          <li>Shopping phase needs more polish</li>
+          <li>Need better visual feedback for actions</li>
+        </ul>
+
+        <h4>Design Questions:</h4>
+        <ul>
+          <li>Should we show target ranges visually?</li>
+          <li>Would a mixture preview be helpful?</li>
+          <li>Consider adding undo button for misclicks?</li>
+        </ul>
+      </div>
+    `;
+  }
 }
 
 // Start the game
 window.addEventListener('DOMContentLoaded', () => {
   window.game = new Game();
 });
-
-// Add initial dev note
-const devMessages = document.getElementById('dev-messages');
-devMessages.innerHTML = `
-  <p>Initial scaffolding established! Next steps:</p>
-  <ul>
-    <li>Implementation of basic ingredient generation</li>
-    <li>Integration of scoring system</li>
-    <li>Adding visual feedback for ingredient selection</li>
-    <li>Enhanced flask visualization with particle effects</li>
-  </ul>
-  <p>Current Status:</p>
-  <ul>
-    <li>Basic game flow structure implemented</li>
-    <li>Player areas and ingredient offering areas set up</li>
-    <li>Module architecture in place for extensibility</li>
-  </ul>
-`;

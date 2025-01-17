@@ -52,4 +52,22 @@ export class ParticleSystem {
       color: 'rgba(255, 255, 255, 0.5)'
     });
   }
+
+  addSplash(x, y, color) {
+    for (let i = 0; i < 20; i++) {
+      const angle = (Math.random() * Math.PI * 2);
+      const speed = 50 + Math.random() * 100;
+      
+      this.particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        radius: 2 + Math.random() * 3,
+        life: 1,
+        color,
+        growth: -1
+      });
+    }
+  }
 }

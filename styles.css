@@ -78,11 +78,60 @@ body {
   cursor: pointer;
   transition: all 0.2s;
   position: relative;
+  transition: transform 0.3s ease-out;
 }
 
 .ingredient-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.ingredient-card.selecting {
+  transform: scale(0.8);
+  opacity: 0;
+  transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+}
+
+.ingredient-selection-swirl {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  margin: -50px 0 0 -50px;
+  background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+  animation: swirl 0.5s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes swirl {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes splash {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.flask-splash {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+  animation: splash 0.5s ease-out forwards;
+  pointer-events: none;
 }
 
 #targets-display {
@@ -218,22 +267,4 @@ button:hover {
   z-index: 100;
   pointer-events: none;
   white-space: nowrap;
-}
-
-.flask-full-warning {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(255, 0, 0, 0.8);
-  color: white;
-  padding: 10px;
-  border-radius: 4px;
-  animation: fadeOut 2s forwards;
-}
-
-@keyframes fadeOut {
-  0% { opacity: 1; }
-  70% { opacity: 1; }
-  100% { opacity: 0; }
 }

@@ -66,15 +66,10 @@ export class GameEngine {
     const currentPlayer = this.state.players[this.state.currentPlayer];
     const selectedIngredient = this.state.currentIngredients[index];
     
-    // Check if flask would overflow
-    if (currentPlayer.flask.volume + selectedIngredient.volume > this.state.flaskCapacity) {
-      return false; // Cannot add ingredient, flask would overflow
-    }
-    
     // Add ingredient to flask
     this.addIngredientToFlask(currentPlayer, selectedIngredient);
     
-    // Replace selected ingredient with new random one
+    // Replace selected ingredient
     this.state.currentIngredients = this.ingredientManager.replaceIngredient(
       index, 
       this.state.currentIngredients
@@ -82,79 +77,21 @@ export class GameEngine {
     
     // Calculate new score
     currentPlayer.phaseScore = this.calculateScore(
-      currentPlayer.flask, 
+      currentPlayer.flask,
       this.state.targets,
       currentPlayer.traits
     );
     
     // Check if phase should end
-    if (!this.phaseManager.checkPhaseEnd()) {
-      // If phase doesn't end, switch to next player
-      this.state.currentPlayer = (this.state.currentPlayer + 1) % 2;
+    if (this.phaseManager.checkPhaseEnd()) {
+      return;
     }
+    
+    // Switch to next player
+    this.state.currentPlayer = (this.state.currentPlayer + 1) % 2;
     
     // Update display
     if (this.gui) this.gui.refreshDisplay();
-    return true;
-  }
-
-  addIngredientToFlask(player, ingredient) {
-    switch(ingredient.type) {
-      case 'essence':
-        const newVolume = player.flask.volume + ingredient.volume;
-        const ratio = ingredient.volume / newVolume;
-        
-        player.flask.currentHSL = {
-          h: this.interpolateHue(player.flask.currentHSL.h, ingredient.hsl.h, ratio),
-          s: this.interpolateLinear(player.flask.currentHSL.s, ingredient.hsl.s, ratio),
-          l: this.interpolateLinear(player.flask.currentHSL.l, ingredient.hsl.l, ratio)
-        };
-        
-        player.flask.volume = newVolume;
-        break;
-        
-      case 'artifact':
-        player.flask.volume += 5; // Artifacts take up 5mL
-        break;
-        
-      case 'spectral':
-        player.flask.volume += 10; // Spectral infusions take up 10mL
-        Object.entries(ingredient.modifiers).forEach(([component, mod]) => {
-          if (mod.effect === 'multiply') {
-            player.flask.currentHSL[component] *= mod.value;
-          } else if (mod.effect === 'set') {
-            player.flask.currentHSL[component] = mod.value;
-          }
-        });
-        break;
-    }
-    
-    player.flask.contents.push(ingredient);
-  }
-
-  interpolateHue(h1, h2, ratio) {
-    const diff = h2 - h1;
-    if (Math.abs(diff) <= 180) {
-      return h1 + diff * ratio;
-    } else {
-      if (diff > 0) {
-        return (h1 + (diff - 360) * ratio + 360) % 360;
-      } else {
-        return (h1 + (diff + 360) * ratio + 360) % 360;
-      }
-    }
-  }
-
-  interpolateLinear(v1, v2, ratio) {
-    return v1 + (v2 - v1) * ratio;
-  }
-
-  calculateScore(flask, targets, traits) {
-    return this.scoreCalculator.calculateScore(flask, targets, traits);
-  }
-
-  setGUI(gui) {
-    this.gui = gui;
   }
 
   shuffleIngredients() {
@@ -196,5 +133,34 @@ export class GameEngine {
     }
 
     flaskState.contents.push(ingredient);
+  }
+
+  addIngredientToFlask(player, ingredient) {
+    this.simulateIngredient(player.flask, ingredient);
+  }
+
+  interpolateHue(h1, h2, ratio) {
+    const diff = h2 - h1;
+    if (Math.abs(diff) <= 180) {
+      return h1 + diff * ratio;
+    } else {
+      if (diff > 0) {
+        return (h1 + (diff - 360) * ratio + 360) % 360;
+      } else {
+        return (h1 + (diff + 360) * ratio + 360) % 360;
+      }
+    }
+  }
+
+  interpolateLinear(v1, v2, ratio) {
+    return v1 + (v2 - v1) * ratio;
+  }
+
+  calculateScore(flask, targets, traits) {
+    return this.scoreCalculator.calculateScore(flask, targets, traits);
+  }
+
+  setGUI(gui) {
+    this.gui = gui;
   }
 }

@@ -6,6 +6,7 @@ export class IngredientOfferingGUI {
     this.gameEngine = gameEngine;
     this.grid = container.querySelector('.ingredients-grid');
     this.setupEventListeners();
+    this.activeAnimation = null;
   }
 
   update() {
@@ -182,30 +183,6 @@ export class IngredientOfferingGUI {
     </svg>`;
   }
 
-  setupEventListeners() {
-    this.grid.addEventListener('click', e => {
-      const card = e.target.closest('.ingredient-card');
-      if (card) {
-        const index = parseInt(card.dataset.index);
-        const success = this.gameEngine.selectIngredient(index);
-        
-        if (!success) {
-          // Show feedback that the ingredient couldn't be added
-          const feedback = document.createElement('div');
-          feedback.className = 'flask-full-warning';
-          feedback.textContent = 'Flask would overflow!';
-          card.appendChild(feedback);
-          setTimeout(() => feedback.remove(), 2000);
-        }
-      }
-    });
-
-    this.container.querySelector('#shuffle-ingredients')
-      ?.addEventListener('click', () => {
-        this.gameEngine.shuffleIngredients();
-      });
-  }
-
   getArtifactDescription(artifact) {
     // Add this method to return a description of the artifact
     // For example:
@@ -229,5 +206,42 @@ export class IngredientOfferingGUI {
     // Add this method to return a description of the spectral infusion
     // For example:
     return 'A spectral infusion that affects the flask contents.';
+  }
+
+  setupEventListeners() {
+    this.grid.addEventListener('click', async e => {
+      const card = e.target.closest('.ingredient-card');
+      if (card && !this.activeAnimation) {
+        const index = parseInt(card.dataset.index);
+        
+        // Start selection animation
+        await this.animateSelection(card, index);
+        
+        // Process selection
+        this.gameEngine.selectIngredient(index);
+      }
+    });
+
+    this.container.querySelector('#shuffle-ingredients')
+      .addEventListener('click', () => {
+        this.gameEngine.shuffleIngredients();
+      });
+  }
+
+  async animateSelection(card, index) {
+    this.activeAnimation = true;
+
+    // Create swirl effect
+    const swirl = document.createElement('div');
+    swirl.className = 'ingredient-selection-swirl';
+    card.appendChild(swirl);
+
+    // Add selection animation class
+    card.classList.add('selecting');
+
+    // Wait for animation to complete
+    await new Promise(resolve => setTimeout(resolve, 500));
+
+    this.activeAnimation = false;
   }
 }
