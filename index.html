@@ -1,0 +1,83 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Brilliant Spectralchemy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="game-container">
+    <div id="new-game-panel" class="panel">
+      <h2>New Game</h2>
+      <div class="form-group">
+        <label for="max-score">Maximum Score:</label>
+        <input type="number" id="max-score" value="10000" min="1000" step="1000">
+      </div>
+      <div class="form-group">
+        <label for="flask-capacity">Flask Capacity (mL):</label>
+        <input type="number" id="flask-capacity" value="100" min="50" step="10">
+      </div>
+      <button id="start-game">Start Game</button>
+    </div>
+
+    <div id="game-area" class="hidden">
+      <div id="targets-display"></div>
+      
+      <div id="players-container">
+        <div id="player1-area" class="player-area">
+          <h3>Player 1</h3>
+          <div class="flask-container">
+            <div class="flask-stats">
+              <div class="hsl-display"></div>
+              <div class="score-display">
+                <div class="total-score">Total Score: 0</div>
+                <div class="phase-score">Phase Score: 0</div>
+                <div class="coins">Coins: 0</div>
+              </div>
+            </div>
+            <div class="flask"></div>
+            <div class="ingredients-history"></div>
+          </div>
+          <div class="traits-list"></div>
+        </div>
+
+        <div id="player2-area" class="player-area">
+          <h3>Player 2</h3>
+          <div class="flask-container">
+            <div class="flask-stats">
+              <div class="hsl-display"></div>
+              <div class="score-display">
+                <div class="total-score">Total Score: 0</div>
+                <div class="phase-score">Phase Score: 0</div>
+                <div class="coins">Coins: 0</div>
+              </div>
+            </div>
+            <div class="flask"></div>
+            <div class="ingredients-history"></div>
+          </div>
+          <div class="traits-list"></div>
+        </div>
+      </div>
+
+      <div id="ingredients-offering">
+        <div class="ingredients-grid"></div>
+        <button id="shuffle-ingredients">Shuffle</button>
+      </div>
+
+      <div id="shop-panel" class="panel hidden">
+        <h2>Upgrade Shop</h2>
+        <div class="traits-offering"></div>
+        <button id="next-shopper" class="hidden">Next Shopper</button>
+        <button id="finish-shopping" class="hidden">Finish Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dev-notes" class="panel">
+    <h3>Developer's Notes</h3>
+    <div id="dev-messages"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
