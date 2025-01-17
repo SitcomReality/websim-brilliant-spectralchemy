@@ -16,9 +16,10 @@ export class IngredientOfferingGUI {
     this.grid.innerHTML = this.gameEngine.state.currentIngredients
       .map((ingredient, index) => {
         const preview = this.calculatePreview(ingredient, currentPlayer);
+        const tooltip = this.getIngredientTooltip(ingredient, preview);
         return `
-          <div class="ingredient-card tooltipped" data-index="${index}"
-               data-tooltip="${this.getIngredientTooltip(ingredient, preview)}">
+          <div class="ingredient-card tooltipped" data-index="${index}" 
+               data-tooltip="${this.escapeHtml(tooltip)}">
             ${this.formatIngredient(ingredient)}
             <div class="preview-effect">
               ${this.formatPreview(preview)}
@@ -26,6 +27,14 @@ export class IngredientOfferingGUI {
           </div>
         `;
       }).join('');
+  }
+
+  escapeHtml(html) {
+    return html.replace(/&/g, '&amp;')
+               .replace(/</g, '&lt;')
+               .replace(/>/g, '&gt;')
+               .replace(/"/g, '&quot;')
+               .replace(/'/g, '&#039;');
   }
 
   calculatePreview(ingredient, player) {
@@ -42,7 +51,8 @@ export class IngredientOfferingGUI {
     // Calculate new score
     const newScore = this.gameEngine.calculateScore(
       previewState, 
-      this.gameEngine.state.targets
+      this.gameEngine.state.targets,
+      player.traits
     );
 
     return {
@@ -57,11 +67,11 @@ export class IngredientOfferingGUI {
       case 'essence':
         return `
           <div class="essence-preview" 
-               style="background-color: hsl(${ingredient.hsl.h}, 
-                                           ${ingredient.hsl.s}%, 
-                                           ${ingredient.hsl.l}%)">
+               style="background-color: hsl(${Math.round(ingredient.hsl.h)}, 
+                                           ${Math.round(ingredient.hsl.s)}%, 
+                                           ${Math.round(ingredient.hsl.l)}%)">
           </div>
-          <div>${ingredient.volume}mL Essence</div>
+          <div>${Math.round(ingredient.volume)}mL Essence</div>
         `;
       case 'artifact':
         return `
@@ -78,6 +88,71 @@ export class IngredientOfferingGUI {
           <div>Spectral Infusion</div>
         `;
     }
+  }
+
+  formatPreview(preview) {
+    return `
+      <div>New HSL: ${Math.round(preview.hsl.h)}°, 
+                     ${Math.round(preview.hsl.s)}%, 
+                     ${Math.round(preview.hsl.l)}%</div>
+      <div>Volume: ${Math.round(preview.volume)}mL</div>
+      <div class="score-preview ${preview.scoreDelta >= 0 ? 'positive' : 'negative'}">
+        Score: ${preview.scoreDelta >= 0 ? '+' : ''}${Math.round(preview.scoreDelta)}
+      </div>
+    `;
+  }
+
+  getIngredientTooltip(ingredient, preview) {
+    let tooltip = '';
+    
+    switch(ingredient.type) {
+      case 'essence':
+        tooltip = `
+          <div class="ingredient-tooltip">
+            <h4>${Math.round(ingredient.volume)}mL Essence</h4>
+            <p>HSL: ${Math.round(ingredient.hsl.h)}°, 
+                    ${Math.round(ingredient.hsl.s)}%, 
+                    ${Math.round(ingredient.hsl.l)}%</p>
+            <div class="preview-section">
+              <h5>Effect Preview:</h5>
+              <p>New HSL: ${Math.round(preview.hsl.h)}°, 
+                          ${Math.round(preview.hsl.s)}%, 
+                          ${Math.round(preview.hsl.l)}%</p>
+              <p>New Volume: ${Math.round(preview.volume)}mL</p>
+              <p>Score Change: ${preview.scoreDelta >= 0 ? '+' : ''}${Math.round(preview.scoreDelta)}</p>
+            </div>
+          </div>`;
+        break;
+      case 'artifact':
+        tooltip = `
+          <div class="ingredient-tooltip">
+            <h4>${ingredient.name}</h4>
+            <p>${this.getArtifactDescription(ingredient)}</p>
+            <div class="preview-section">
+              <h5>Effect Preview:</h5>
+              <p>Volume: ${Math.round(preview.volume)}mL</p>
+              <p>Score Change: ${preview.scoreDelta >= 0 ? '+' : ''}${Math.round(preview.scoreDelta)}</p>
+            </div>
+          </div>`;
+        break;
+      case 'spectral':
+        tooltip = `
+          <div class="ingredient-tooltip">
+            <h4>Spectral Infusion</h4>
+            <p>${this.getSpectralDescription(ingredient)}</p>
+            <div class="preview-section">
+              <h5>Effect Preview:</h5>
+              <p>New HSL: ${Math.round(preview.hsl.h)}°, 
+                          ${Math.round(preview.hsl.s)}%, 
+                          ${Math.round(preview.hsl.l)}%</p>
+              <p>New Volume: ${Math.round(preview.volume)}mL</p>
+              <p>Score Change: ${preview.scoreDelta >= 0 ? '+' : ''}${Math.round(preview.scoreDelta)}</p>
+            </div>
+          </div>`;
+        break;
+    }
+
+    return tooltip;
   }
 
   getArtifactIcon(artifact) {
@@ -105,58 +180,6 @@ export class IngredientOfferingGUI {
                  dur="2s" repeatCount="indefinite"/>
       </circle>
     </svg>`;
-  }
-
-  formatPreview(preview) {
-    return `
-      <div>New HSL: ${Math.round(preview.hsl.h)}°, 
-                     ${Math.round(preview.hsl.s)}%, 
-                     ${Math.round(preview.hsl.l)}%</div>
-      <div>Volume: ${preview.volume}mL</div>
-      <div class="score-preview ${preview.scoreDelta >= 0 ? 'positive' : 'negative'}">
-        Score: ${preview.scoreDelta >= 0 ? '+' : ''}${preview.scoreDelta}
-      </div>
-    `;
-  }
-
-  getIngredientTooltip(ingredient, preview) {
-    let tooltip = '<div class="ingredient-tooltip">';
-    
-    switch(ingredient.type) {
-      case 'essence':
-        tooltip += `
-          <h4>${ingredient.volume}mL Essence</h4>
-          <p>HSL: ${Math.round(ingredient.hsl.h)}°, 
-                  ${Math.round(ingredient.hsl.s)}%, 
-                  ${Math.round(ingredient.hsl.l)}%</p>
-        `;
-        break;
-      case 'artifact':
-        tooltip += `
-          <h4>${ingredient.name} Artifact</h4>
-          <p>${this.getArtifactDescription(ingredient)}</p>
-        `;
-        break;
-      case 'spectral':
-        tooltip += `
-          <h4>Spectral Infusion</h4>
-          <p>${this.getSpectralDescription(ingredient)}</p>
-        `;
-        break;
-    }
-
-    tooltip += `
-      <div class="preview-section">
-        <h5>Effect Preview:</h5>
-        <p>New HSL: ${Math.round(preview.hsl.h)}°, 
-                    ${Math.round(preview.hsl.s)}%, 
-                    ${Math.round(preview.hsl.l)}%</p>
-        <p>New Volume: ${preview.volume}mL</p>
-        <p>Score Change: ${preview.scoreDelta >= 0 ? '+' : ''}${preview.scoreDelta}</p>
-      </div>
-    </div>`;
-
-    return tooltip;
   }
 
   setupEventListeners() {

@@ -40,14 +40,19 @@ export class TargetGenerator {
 
   generateTarget(template, phase, rank) {
     const variance = 15; // Degrees of hue variance
-    
-    return {
+    const target = {
       name: template.name,
-      h: this.varyValue(template.h, variance),
+      h: Math.round(this.varyValue(template.h, variance)),
       s: this.resolveRange(template.s),
       l: this.resolveRange(template.l),
       multiplier: template.baseMultiplier * (1 + (rank * 0.2))
     };
+
+    // Ensure s and l are within valid ranges
+    target.s = Math.max(0, Math.min(100, target.s));
+    target.l = Math.max(0, Math.min(100, target.l));
+
+    return target;
   }
 
   varyValue(base, variance) {
@@ -56,18 +61,13 @@ export class TargetGenerator {
 
   resolveRange(range) {
     if (range.target !== undefined) {
-      return {
-        target: range.target,
-        min: range.target - (range.tolerance || 0),
-        max: range.target + (range.tolerance || 0)
-      };
+      const value = range.target;
+      return Math.max(0, Math.min(100, Math.round(value)));
     }
     
-    return {
-      target: (range.min + range.max) / 2,
-      min: range.min || 0,
-      max: range.max || 100
-    };
+    const min = range.min || 0;
+    const max = range.max || 100;
+    return Math.max(0, Math.min(100, Math.round(min + Math.random() * (max - min))));
   }
 
   shuffle(array) {

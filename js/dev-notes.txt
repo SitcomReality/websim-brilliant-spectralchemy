@@ -1,0 +1,24 @@
+Developer Notes:
+
+1. Fixed HTML escaping in tooltips and ingredient displays
+2. Added rounding to all displayed numerical values
+3. Ensured target generation keeps saturation and luminance within 0-100 range
+4. Next steps:
+   - Implement proper scoring function with weighted distance calculations
+   - Add proper artifact and spectral infusion effects
+   - Enhance particle system for better visual feedback
+   - Consider adding separate tooltips module to handle all tooltip formatting
+
+Questions:
+1. Should we add a visual indicator for target ranges? Currently targets show exact values, but some have ranges/tolerances.
+2. Would it be helpful to show a visual preview of the mixture result before confirming ingredient selection?
+
+Suggestions:
+1. Consider adding a "history review" feature that shows previous phase scores and purchases
+2. Maybe add a "undo last action" button for misclicks?
+3. Could add tooltips to target displays showing exact acceptable ranges
+
+Known issues to address:
+1. Score calculation needs refinement for better gameplay balance
+2. Need to implement proper win condition checks
+3. Shop phase needs more robust implementation
