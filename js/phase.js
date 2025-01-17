@@ -1,3 +1,5 @@
+import { TargetGenerator } from './targets.js';
+
 export class PhaseManager {
   constructor(gameEngine) {
     this.gameEngine = gameEngine;

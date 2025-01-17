@@ -43,17 +43,10 @@ export class TargetGenerator {
     
     return {
       name: template.name,
-      hsl: {
-        h: this.varyValue(template.h, variance),
-        s: this.resolveRange(template.s),
-        l: this.resolveRange(template.l)
-      },
-      multiplier: template.baseMultiplier * (1 + (rank * 0.2)),
-      tolerance: {
-        h: template.hTolerance || 10,
-        s: template.sTolerance || 5,
-        l: template.lTolerance || 5
-      }
+      h: this.varyValue(template.h, variance),
+      s: this.resolveRange(template.s),
+      l: this.resolveRange(template.l),
+      multiplier: template.baseMultiplier * (1 + (rank * 0.2))
     };
   }
 
@@ -71,9 +64,9 @@ export class TargetGenerator {
     }
     
     return {
+      target: (range.min + range.max) / 2,
       min: range.min || 0,
-      max: range.max || 100,
-      target: (range.min + range.max) / 2
+      max: range.max || 100
     };
   }
 
