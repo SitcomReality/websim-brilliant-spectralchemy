@@ -1,3 +1,5 @@
+import { FlaskRenderer } from './gui_flask.js';
+
 export class PlayerAreaGUI {
   constructor(container, playerIndex, gameEngine) {
     this.container = container;

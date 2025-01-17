@@ -88,6 +88,20 @@ export class FlaskRenderer {
 
   drawArtifacts(artifacts) {
     // Implementation for drawing floating artifacts
+    artifacts.forEach(artifact => {
+      // Simple placeholder visualization
+      const ctx = this.liquidCanvas.getContext('2d');
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.beginPath();
+      ctx.arc(
+        this.dimensions.width/2, 
+        this.dimensions.height/2, 
+        10, 
+        0, 
+        Math.PI * 2
+      );
+      ctx.fill();
+    });
   }
 
   animate() {

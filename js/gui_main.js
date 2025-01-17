@@ -1,6 +1,9 @@
+import { PlayerAreaGUI } from './gui_playerArea.js';
+import { IngredientOfferingGUI } from './gui_ingredientOffering.js';
+
 export class GUI {
   constructor(gameEngine) {
-    this.engine = gameEngine;
+    this.gameEngine = gameEngine;
     this.playerAreas = [
       new PlayerAreaGUI(document.getElementById('player1-area'), 0, gameEngine),
       new PlayerAreaGUI(document.getElementById('player2-area'), 1, gameEngine)
@@ -24,17 +27,17 @@ export class GUI {
 
   refreshTargets() {
     const targetsDisplay = document.getElementById('targets-display');
-    targetsDisplay.innerHTML = this.engine.state.targets.map(target => `
+    targetsDisplay.innerHTML = this.gameEngine.state.targets.map(target => `
       <div class="target-container">
         <div class="target-color" 
-             style="background-color: hsl(${target.hsl.h}, ${target.hsl.s}%, ${target.hsl.l}%)">
+             style="background-color: hsl(${target.h}, ${target.s}%, ${target.l}%)">
         </div>
         <div class="target-info">
           <div class="target-name">${target.name}</div>
           <div class="target-hsl">
-            H: ${Math.round(target.hsl.h)}° 
-            S: ${Math.round(target.hsl.s)}% 
-            L: ${Math.round(target.hsl.l)}%
+            H: ${Math.round(target.h)}° 
+            S: ${Math.round(target.s)}% 
+            L: ${Math.round(target.l)}%
           </div>
           <div class="target-multiplier">×${target.multiplier}</div>
         </div>
